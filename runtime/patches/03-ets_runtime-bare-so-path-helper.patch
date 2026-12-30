@@ -1,0 +1,30 @@
+# OpenHarmony-6.0-Release / arkcompiler_ets_runtime
+# Fix PathHelper::GetStrippedModuleName & GetInternalModulePrefix calling LOG_FULL(FATAL)
+# when commercial apps dynamically load bare .so names without ':' prefix.
+
+diff --git a/ecmascript/base/path_helper.h b/ecmascript/base/path_helper.h
+index 2309d7b..25c88b0 100644
+--- a/ecmascript/base/path_helper.h
++++ b/ecmascript/base/path_helper.h
+@@ -87,7 +87,7 @@ public:
+     {
+         size_t pos = moduleRequestName.find(COLON_TAG);
+         if (pos == CString::npos) {
+-            LOG_FULL(FATAL) << "Unknown format " << moduleRequestName;
++            return moduleRequestName;
+         }
+         return moduleRequestName.substr(pos + 1);
+     }
+@@ -99,10 +99,9 @@ public:
+     inline static CString GetInternalModulePrefix(const CString &moduleRequestName)
+     {
+         size_t pos = moduleRequestName.find(COLON_TAG);
+-        if (pos == CString::npos) {
+-            LOG_FULL(FATAL) << "Unknown format " << moduleRequestName;
++        if (pos == CString::npos || pos == 0) {
++            return CString("");
+         }
+-        ASSERT(pos != 0);
+         return moduleRequestName.substr(1, pos - 1);
+     }
+ };

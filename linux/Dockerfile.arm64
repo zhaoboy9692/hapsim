@@ -1,0 +1,158 @@
+# Multi-stage Dockerfile for hapsim on Linux ARM64 (RK3588, AWS Graviton, ARM64 servers,
+# and Apple Silicon Macs via `docker buildx build --platform linux/arm64`).
+#
+# Reference design:
+#   - apksim/docker/Dockerfile (headless Mesa EGL surfaceless + tini + lean runtime)
+#   - reharmony/Dockerfile.arm64 (RK3588 / ARM64 multi-stage Debian Bookworm)
+#
+# Usage:
+#   docker buildx build --platform linux/arm64 -f linux/Dockerfile.arm64 -t hapsim:arm64 .
+
+# -----------------------------------------------------------------------------
+# Stage 1: Native C/C++ builder for Linux ARM64
+#   - linux/native: libhapsim_linux_display.so, librawslot.so,
+#                   libhapsim_ohos_l1_shim.so, libhapsim_linux_engine.so,
+#                   hapsim_linux_selftest, hapsim_linux_engine_cli
+#   - native/elf:   libhapsim_elf.so (+ libohos_elf.so symlink)
+# -----------------------------------------------------------------------------
+FROM --platform=linux/arm64 debian:bookworm-slim AS native-builder
+
+ARG APT_CACHE_WEEK=0
+RUN : "apt-cache-week=$APT_CACHE_WEEK" && \
+    apt-get update && apt-get install -y --no-install-recommends \
+      build-essential \
+      clang \
+      lld \
+      make \
+      pkg-config \
+      libc6-dev \
+      zlib1g-dev \
+      libegl-dev \
+      libgles-dev \
+      libgbm-dev \
+      libdrm-dev \
+      ca-certificates \
+      python3 \
+      file \
+      binutils \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+# Copy cross-platform ABI headers & native sources
+COPY native/window/hapsim_window.h native/window/hapsim_window.h
+COPY prototypes/previewer/engine_abi.h prototypes/previewer/engine_abi.h
+COPY native/elf native/elf
+COPY linux/native linux/native
+
+# 1. Build native/elf (OHOS ARM64 ELF loader + shim_linux.c + NAPI bridge)
+RUN mkdir -p /opt/hapsim/native/elf/build && \
+    make -C native/elf UNAME_S=Linux CC=gcc AR=ar clean lib && \
+    cp -a native/elf/build/libhapsim_elf.so /opt/hapsim/native/elf/build/ && \
+    ln -sf build/libhapsim_elf.so /opt/hapsim/native/elf/libohos_elf.so && \
+    ln -sf build/libhapsim_elf.so /opt/hapsim/native/elf/libhapsim_elf.so
+
+# 2. Build linux/native (Display/SHM/EGL + rawslot + L1 shim + EngineABI host) & run selftests
+RUN make -C linux/native CC=gcc clean all && \
+    mkdir -p /opt/hapsim/linux/native/build && \
+    cp -a linux/native/build/libhapsim_linux_display.so \
+          linux/native/build/librawslot.so \
+          linux/native/build/libhapsim_ohos_l1_shim.so \
+          linux/native/build/libhapsim_linux_engine.so \
+          linux/native/build/hapsim_linux_selftest \
+          linux/native/build/hapsim_linux_engine_cli \
+          /opt/hapsim/linux/native/build/ && \
+    # Verify zero hard link dependencies on X11/EGL/GBM (dlopen-only!)
+    ! ldd /opt/hapsim/linux/native/build/libhapsim_linux_display.so | grep -E 'libX11|libEGL|libGLES|libgbm|libwayland' && \
+    ! ldd /opt/hapsim/linux/native/build/libhapsim_linux_engine.so | grep -E 'libX11|libEGL|libGLES|libgbm|libwayland' && \
+    # Execute both native display & EngineABI selftests inside linux/arm64 builder
+    LD_LIBRARY_PATH=/opt/hapsim/linux/native/build:/opt/hapsim/native/elf/build \
+      /opt/hapsim/linux/native/build/hapsim_linux_selftest /opt/hapsim/linux/native/build/librawslot.so && \
+    LD_LIBRARY_PATH=/opt/hapsim/linux/native/build:/opt/hapsim/native/elf/build \
+      HAPSIM_ELF_SO=/opt/hapsim/native/elf/build/libhapsim_elf.so \
+      HAPSIM_LINUX_DISPLAY_SO=/opt/hapsim/linux/native/build/libhapsim_linux_display.so \
+      HAPSIM_RAWSLOT_SO=/opt/hapsim/linux/native/build/librawslot.so \
+      HAPSIM_L1_SHIM_SO=/opt/hapsim/linux/native/build/libhapsim_ohos_l1_shim.so \
+      /opt/hapsim/linux/native/build/hapsim_linux_engine_cli
+
+# Stage optional cross-platform polyfills without bloating image layers
+RUN --mount=type=bind,source=.,target=/tmp/ctx \
+    mkdir -p /opt/hapsim/polyfills && \
+    if [ -d /tmp/ctx/polyfills ]; then cp -a /tmp/ctx/polyfills/. /opt/hapsim/polyfills/; fi
+
+# -----------------------------------------------------------------------------
+# Stage 2: Lean Linux ARM64 Runtime Image (Headless + Mesa EGL + Web Bridge)
+# -----------------------------------------------------------------------------
+FROM --platform=linux/arm64 debian:bookworm-slim AS runtime
+
+LABEL org.opencontainers.image.title="hapsim-arm64" \
+      org.opencontainers.image.description="Single-process HarmonyOS (.hap/.hsp) simulator for Linux ARM64 (RK3588, Graviton, Docker)" \
+      org.opencontainers.image.architecture="arm64"
+
+ARG ENABLE_X11=0
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 \
+      tini \
+      ca-certificates \
+      procps \
+      e2fsprogs \
+      zlib1g \
+      libegl1 \
+      libgles2 \
+      libegl-mesa0 \
+      libgl1-mesa-dri \
+      libgbm1 \
+      libdrm2 \
+      $([ "$ENABLE_X11" = 1 ] && echo "libx11-6") \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/hapsim
+
+# Copy native artifacts & cross-platform polyfills from Stage 1
+COPY --from=native-builder /opt/hapsim/linux/native/build /opt/hapsim/linux/native/build
+COPY --from=native-builder /opt/hapsim/native/elf /opt/hapsim/native/elf
+COPY --from=native-builder /opt/hapsim/polyfills /opt/hapsim/polyfills
+
+# Copy cross-platform host shell, CLI, and Linux tooling
+COPY host /opt/hapsim/host
+COPY linux/web_bridge.py linux/detect-env.sh linux/extract-ohos-runtime.sh linux/verify-linux-arm64.sh /opt/hapsim/linux/
+COPY hapsim /opt/hapsim/hapsim
+
+RUN chmod +x /opt/hapsim/hapsim \
+             /opt/hapsim/linux/web_bridge.py \
+             /opt/hapsim/linux/detect-env.sh \
+             /opt/hapsim/linux/extract-ohos-runtime.sh \
+             /opt/hapsim/linux/verify-linux-arm64.sh && \
+    mkdir -p /opt/hapsim/work /work
+
+# Runtime defaults:
+# - EGL_PLATFORM=surfaceless matches apksim for zero-display-server Mesa llvmpipe offscreen GLES
+# - On RK3588 with `--device /dev/dri/renderD128` (or `/dev/mali0`), set HAPSIM_RENDER_BACKEND=egl-gbm
+# - Optional L2 OpenHarmony Previewer or L1-Core engine bundle can be mounted at /opt/hapsim/engine
+ENV PATH="/opt/hapsim:/opt/hapsim/linux:${PATH}" \
+    PYTHONPATH="/opt/hapsim" \
+    HAPSIM_HOME="/opt/hapsim/work" \
+    HAPSIM_RUNTIME_DIR="/opt/hapsim/work/runtime/linux-arm64" \
+    HAPSIM_ENGINE_DIR="/opt/hapsim/engine" \
+    HAPSIM_ELF_SO="/opt/hapsim/native/elf/build/libhapsim_elf.so" \
+    HAPSIM_LINUX_DISPLAY_SO="/opt/hapsim/linux/native/build/libhapsim_linux_display.so" \
+    HAPSIM_RAWSLOT_SO="/opt/hapsim/linux/native/build/librawslot.so" \
+    HAPSIM_L1_SHIM_SO="/opt/hapsim/linux/native/build/libhapsim_ohos_l1_shim.so" \
+    HAPSIM_POLYFILL_ABC="/opt/hapsim/polyfills/build/hapsim_polyfill.abc" \
+    SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt" \
+    SSL_CERT_DIR="/etc/ssl/certs" \
+    HAPSIM_DISPLAY_BACKEND="headless" \
+    HAPSIM_RENDER_BACKEND="auto" \
+    EGL_PLATFORM="surfaceless" \
+    LIBGL_ALWAYS_SOFTWARE="0" \
+    PYTHONUNBUFFERED="1"
+
+# 7400: control channel (bind 0.0.0.0 only with --control-token or loopback publish)
+# 8080: `hapsim serve` / `linux/web_bridge.py` live browser preview & touch injection
+EXPOSE 7400 8080
+
+VOLUME ["/opt/hapsim/work", "/opt/hapsim/engine"]
+WORKDIR /work
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["/opt/hapsim/hapsim", "--help"]

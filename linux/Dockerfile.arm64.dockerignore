@@ -1,0 +1,18 @@
+# BuildKit Dockerfile-scoped ignore file for linux/Dockerfile.arm64
+# Keeps build context fast and lean (excludes large work/apps/*.hap & macOS build artifacts).
+.git
+work/
+**/__pycache__/
+**/*.pyc
+native/window/libhapsim_window.dylib
+native/window/test_window
+native/elf/build/
+native/bridge/build/
+linux/native/build/
+prototypes/previewer/hello_stage/build/
+*.hap
+*.hsp
+*.app
+*.png
+*.mp4
+*.mov

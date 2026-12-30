@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# hapsim — Native Go + Rust, zero-copy SHM, VM-free HarmonyOS NEXT / OpenHarmony .hap simulator
+# Runs natively on Apple Silicon macOS (ARM64) and Linux ARM64 (RK3588 / Cloud / Docker).
+set -euo pipefail
+
+SRC="${BASH_SOURCE[0]}"
+while [[ -L "$SRC" ]]; do
+  LINK="$(readlink "$SRC")"
+  if [[ "$LINK" == /* ]]; then SRC="$LINK"; else SRC="${SRC%/*}/$LINK"; fi
+done
+ROOT="$(cd -- "${SRC%/*}" && pwd -P)"
+OS="$(uname -s)"
+PY="${HAPSIM_PYTHON:-python3}"
+GO_BIN="$ROOT/bin/hapsim"
+
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export HAPSIM_ROOT="$ROOT"
+
+# Support explicit --python escape hatch to run the v1 Python host directly
+USE_PYTHON=0
+FILTERED_ARGS=()
+for arg in "$@"; do
+  if [[ "$arg" == "--python" ]]; then
+    USE_PYTHON=1
+  else
+    FILTERED_ARGS+=("$arg")
+  fi
+done
+
+ensure_go_bin() {
+  if [[ ! -f "$ROOT/go/go.mod" ]] || ! command -v go >/dev/null 2>&1; then
+    return
+  fi
+  local need_build=0
+  if [[ ! -x "$GO_BIN" ]]; then
+    need_build=1
+  elif [[ -n "$(find "$ROOT/go" -name '*.go' -newer "$GO_BIN" -print -quit 2>/dev/null)" ]]; then
+    need_build=1
+  fi
+  if [[ "$need_build" == "1" ]]; then
+    echo "[hapsim] building native Go control plane (bin/hapsim) ..." >&2
+    mkdir -p "$ROOT/bin"
+    (cd "$ROOT/go" && CGO_ENABLED=0 go build -trimpath -o "$GO_BIN" ./cmd/hapsim)
+  fi
+}
+
+build_native() {
+  if [[ "$OS" == "Darwin" ]]; then
+    echo "[hapsim] building native/window/libhapsim_window.dylib ..." >&2
+    make -C "$ROOT/native/window" all
+  else
+    echo "[hapsim] Linux host detected: building linux/native ..." >&2
+    if [[ -f "$ROOT/linux/native/Makefile" ]]; then
+      make -C "$ROOT/linux/native" all
+    fi
+  fi
+  if [[ -f "$ROOT/native/elf/Makefile" ]]; then
+    echo "[hapsim] building native/elf ..." >&2
+    make -C "$ROOT/native/elf" all
+  fi
+  if [[ "$OS" == "Darwin" && -f "$ROOT/native/bridge/Makefile" ]]; then
+    echo "[hapsim] building native/bridge ..." >&2
+    make -C "$ROOT/native/bridge" all
+  fi
+  if [[ -f "$ROOT/rust/Cargo.toml" ]] && command -v cargo >/dev/null 2>&1; then
+    echo "[hapsim] building Rust zero-copy worker (rust/target/release/hapsim-worker) ..." >&2
+    cargo build --release --manifest-path "$ROOT/rust/Cargo.toml"
+  fi
+  if [[ -f "$ROOT/go/go.mod" ]] && command -v go >/dev/null 2>&1; then
+    echo "[hapsim] building Go control plane (bin/hapsim) ..." >&2
+    mkdir -p "$ROOT/bin"
+    (cd "$ROOT/go" && CGO_ENABLED=0 go build -trimpath -o "$GO_BIN" ./cmd/hapsim)
+  fi
+  if [[ -f "$ROOT/polyfills/build_polyfill.py" && "$OS" == "Darwin" ]]; then
+    echo "[hapsim] building polyfills/build/hapsim_polyfill.abc ..." >&2
+    "$PY" "$ROOT/polyfills/build_polyfill.py"
+  elif [[ -x "$ROOT/polyfills/build.sh" ]]; then
+    echo "[hapsim] building polyfills ..." >&2
+    bash "$ROOT/polyfills/build.sh"
+  elif [[ -f "$ROOT/polyfills/Makefile" ]]; then
+    echo "[hapsim] building polyfills ..." >&2
+    make -C "$ROOT/polyfills" all
+  fi
+  if [[ -x "$ROOT/scripts/check-no-deveco.sh" ]]; then
+    echo "[hapsim] running zero-DevEco/SDK hard gate (scripts/check-no-deveco.sh) ..." >&2
+    bash "$ROOT/scripts/check-no-deveco.sh"
+  fi
+}
+
+if [[ "${1:-}" == "build" ]]; then
+  build_native
+  exit 0
+fi
+
+# Ensure macOS native window library exists and stays up-to-date with source changes
+WIN_DYLIB="$ROOT/native/window/libhapsim_window.dylib"
+if [[ "$OS" == "Darwin" ]]; then
+  if [[ ! -f "$WIN_DYLIB" ]] || [[ -n "$(find "$ROOT/native/window" -maxdepth 1 \( -name '*.m' -o -name '*.h' -o -name 'Makefile' \) -newer "$WIN_DYLIB" -print -quit 2>/dev/null)" ]]; then
+    make -C "$ROOT/native/window" all >&2
+  fi
+fi
+
+# Default V2 path: native Go binary (bin/hapsim) + Rust zero-copy hapsim-worker
+if [[ "$USE_PYTHON" == "0" ]]; then
+  ensure_go_bin
+  if [[ -x "$GO_BIN" ]]; then
+    exec "$GO_BIN" "${FILTERED_ARGS[@]}"
+  fi
+fi
+
+# Fallback v1 Python CLI path (--python or Go unavailable)
+set -- "${FILTERED_ARGS[@]}"
+case "${1:-}" in
+  ""|-h|--help)
+    exec "$PY" -m host.runner --help
+    ;;
+  --version)
+    "$PY" -c "import os, host; print(f'hapsim {host.__version__} ({os.uname().sysname} {os.uname().machine})')" 2>/dev/null \
+      || echo "hapsim 0.1.0 ($OS $(uname -m))"
+    exit 0
+    ;;
+  inspect)
+    shift
+    exec "$PY" -m host.hap_parser "$@"
+    ;;
+  ctl)
+    shift
+    exec "$PY" -m host.ctl "$@"
+    ;;
+  runtime)
+    shift
+    exec "$PY" -m host.runtime_manager "$@"
+    ;;
+  serve)
+    shift
+    exec "$PY" -m host.serve "$@"
+    ;;
+  mcp)
+    shift
+    exec "$PY" -m host.mcp_server "$@"
+    ;;
+  *)
+    exec "$PY" -m host.runner "$@"
+    ;;
+esac

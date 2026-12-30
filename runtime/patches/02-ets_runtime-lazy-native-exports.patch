@@ -1,0 +1,20 @@
+# OpenHarmony-6.0-Release / arkcompiler_ets_runtime
+# Fix autoLazyImport named .so static imports bypassing SourceTextModule::EvaluateNativeModule.
+# If exports is not a JSObject and module status != EVALUATED, evaluate native module once and retry.
+
+diff --git a/ecmascript/module/module_value_accessor.cpp b/ecmascript/module/module_value_accessor.cpp
+index 2f14161..7fd4b43 100644
+--- a/ecmascript/module/module_value_accessor.cpp
++++ b/ecmascript/module/module_value_accessor.cpp
+@@ -455,6 +455,11 @@ JSHandle<JSTaggedValue> ModuleValueAccessor::GetNativeOrCjsExports(JSThread *thr
+     ModuleTypes moduleType = module->GetTypes();
+     if (SourceTextModule::IsNativeModule(moduleType)) {
+         exports.Update(module->GetModuleValue(thread, 0, false));
++        if (!exports->IsJSObject() && module->GetStatus() != ModuleStatus::EVALUATED) {
++            if (SourceTextModule::EvaluateNativeModule(thread, module, moduleType)) {
++                exports.Update(module->GetModuleValue(thread, 0, false));
++            }
++        }
+         if (!exports->IsJSObject()) {
+             LOG_FULL(WARN) << "Load native module failed, so is " << SourceTextModule::GetModuleName(resolvedModule);
+         }

@@ -1,0 +1,5 @@
+{
+  "@ohos.hapsim.mockDemo": {
+    "source": "mock/HapsimMockDemo.mock.ets"
+  }
+}

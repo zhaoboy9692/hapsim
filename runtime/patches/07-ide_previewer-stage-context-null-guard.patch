@@ -1,0 +1,19 @@
+# OpenHarmony-6.0-Release / ide_previewer
+# Fix null-pointer dereference in StageContext::GetModuleBuffer when GetSystemModuleBuffer()
+# returns nullptr for an absent system HSP module.
+
+diff --git a/jsapp/rich/external/StageContext.cpp b/jsapp/rich/external/StageContext.cpp
+index 5089d8b..2a9b2ae 100644
+--- a/jsapp/rich/external/StageContext.cpp
++++ b/jsapp/rich/external/StageContext.cpp
+@@ -185,6 +185,10 @@ std::vector<uint8_t>* StageContext::GetModuleBuffer(const std::string& inputPath
+             return buf;
+         } else { // system hsp
+             std::vector<uint8_t>* buf = GetSystemModuleBuffer(inputPath, moduleName);
++            if (!buf) {
++                WLOG("system hsp buf is null for %s", inputPath.c_str());
++                return nullptr;
++            }
+             ILOG("system hsp buf size is %d", buf->size());
+             return buf;
+         }

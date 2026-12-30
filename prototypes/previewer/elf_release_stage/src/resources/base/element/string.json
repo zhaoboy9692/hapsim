@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "HapSim ELF Release"
+    },
+    {
+      "name": "module_desc",
+      "value": "Real OHOS ELF + Release Inspector test"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "EntryAbility"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "HapSimELF"
+    }
+  ]
+}

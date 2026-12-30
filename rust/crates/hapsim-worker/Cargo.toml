@@ -1,0 +1,13 @@
+[package]
+name = "hapsim-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hapsim-worker"
+path = "src/main.rs"
+
+[dependencies]
+hapsim-shm = { path = "../hapsim-shm" }
+hapsim-ipc = { path = "../hapsim-ipc" }

@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "HapSim Hello"
+    },
+    {
+      "name": "module_desc",
+      "value": "HapSim minimal stage test"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "EntryAbility"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "HapSim"
+    }
+  ]
+}

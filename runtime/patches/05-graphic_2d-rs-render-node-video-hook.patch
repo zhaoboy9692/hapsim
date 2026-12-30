@@ -1,0 +1,29 @@
+# OpenHarmony-6.0-Release / graphic_graphic_2d
+# Add source-level video surface render callback hook in RSRenderNode::ApplyAlphaAndBoundsGeometry
+# so XComponent frames composite in native z-order without runtime interpose or struct offsets.
+
+diff --git a/rosen/modules/render_service_base/src/pipeline/rs_render_node.cpp b/rosen/modules/render_service_base/src/pipeline/rs_render_node.cpp
+index 35b0bb4..3cd0e34 100755
+--- a/rosen/modules/render_service_base/src/pipeline/rs_render_node.cpp
++++ b/rosen/modules/render_service_base/src/pipeline/rs_render_node.cpp
+@@ -2546,9 +2546,20 @@ void RSRenderNode::DrawPropertyDrawableRange(RSDrawableSlot begin, RSDrawableSlo
+     castRecordingCanvas->DrawDrawFunc(std::move(drawFunc));
+ }
+ 
++using HapsimVideoDrawFn = void (*)(uint64_t nodeId, RSPaintFilterCanvas& canvas, float width, float height);
++static HapsimVideoDrawFn g_hapsimVideoDrawHook = nullptr;
++extern "C" void HapsimSetRenderNodeVideoHook(HapsimVideoDrawFn fn)
++{
++    g_hapsimVideoDrawHook = fn;
++}
++
+ void RSRenderNode::ApplyAlphaAndBoundsGeometry(RSPaintFilterCanvas& canvas)
+ {
+     canvas.ConcatMatrix(GetRenderProperties().GetBoundsGeometry()->GetMatrix());
++    if (g_hapsimVideoDrawHook != nullptr) {
++        auto bounds = GetRenderProperties().GetBoundsSize();
++        g_hapsimVideoDrawHook(GetId(), canvas, bounds.x_, bounds.y_);
++    }
+     auto alpha = GetRenderProperties().GetAlpha();
+     if (alpha == 1) {
+         return;

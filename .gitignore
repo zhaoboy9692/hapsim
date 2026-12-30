@@ -1,0 +1,54 @@
+# Runtime state, sandboxes, extracted HAPs, screenshots, recordings, and sample apps
+work/
+diagnostics/logs/
+
+# Build outputs
+bin/
+rust/target/
+*.o
+*.d
+*.a
+*.dylib
+*.so
+*.dSYM/
+*/build/
+**/build/
+native/window/libhapsim_window.dylib
+native/window/test_window
+native/elf/test_runner
+runtime/hapsim_engine/hapsim_engine
+Previewer_adhoc
+*.orig
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Packaged HarmonyOS binaries (keep large archives out of git)
+*.hap
+*.hsp
+*.app
+*.abc
+*.hmp
+*.jpg
+*.jpeg
+*.webp
+
+# Media & temporary outputs
+*.png
+*.ppm
+*.mov
+*.mp4
+*.log
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# README showcase screenshots
+!docs/images/
+!docs/images/*.png
+!docs/images/*.jpg

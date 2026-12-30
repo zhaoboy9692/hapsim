@@ -1,0 +1,13 @@
+{
+  "modulePathMap": {
+    "entry": "./prototypes/previewer/hello_stage/dist"
+  },
+  "compileMode": "esmodule",
+  "projectRootPath": "./prototypes/previewer/hello_stage",
+  "nodeModulesPath": "./prototypes/previewer/hello_stage/dist",
+  "moduleName": "entry",
+  "harNameOhmMap": {},
+  "hspNameOhmMap": {},
+  "hspResourcesMap": {},
+  "packageManagerType": "ohpm"
+}

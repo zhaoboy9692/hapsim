@@ -1,0 +1,19 @@
+# OpenHarmony-6.0-Release / arkui_ace_engine
+# Allow PREVIEW inspector traversal to include FrameNode/SpanNode items in Release HAPs
+# that do not emit .debugLine() annotations.
+
+diff --git a/frameworks/core/components_ng/base/inspector.cpp b/frameworks/core/components_ng/base/inspector.cpp
+index b23c149..f3e20c7 100644
+--- a/frameworks/core/components_ng/base/inspector.cpp
++++ b/frameworks/core/components_ng/base/inspector.cpp
+@@ -84,7 +84,9 @@ void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<N
+             return;
+         }
+     } else {
+-        if (!uiNode->GetDebugLine().empty()) {
++        auto frameNode = AceType::DynamicCast<NG::FrameNode>(uiNode);
++        auto spanNode = AceType::DynamicCast<NG::SpanNode>(uiNode);
++        if (!uiNode->GetDebugLine().empty() || (frameNode && !frameNode->IsInternal()) || spanNode) {
+             children.emplace_back(uiNode);
+             return;
+         }

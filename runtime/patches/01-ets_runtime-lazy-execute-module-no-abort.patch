@@ -1,0 +1,27 @@
+# OpenHarmony-6.0-Release / arkcompiler_ets_runtime
+# Fix SIGABRT when Sendable / shared-module circular dependencies fail LazyExecuteModule.
+# Replaces LOG_ECMA(FATAL) with WARN + exception propagation instead of aborting the process.
+
+diff --git a/ecmascript/module/module_value_accessor.cpp b/ecmascript/module/module_value_accessor.cpp
+index 2f14161..a9060ee 100644
+--- a/ecmascript/module/module_value_accessor.cpp
++++ b/ecmascript/module/module_value_accessor.cpp
+@@ -70,7 +70,8 @@ JSTaggedValue ModuleValueAccessor::GetSendableModuleValueInner(JSThread* thread,
+     auto isMergedAbc = !currentModuleHdl->GetEcmaModuleRecordNameString().empty();
+     CString fileName = currentModuleHdl->GetEcmaModuleFilenameString();
+     if (!JSPandaFileExecutor::LazyExecuteModule(thread, referenceName, fileName, isMergedAbc)) { // LCOV_EXCL_BR_LINE
+-        LOG_ECMA(FATAL) << "GetSendableModuleValueInner LazyExecuteModule failed";
++        LOG_ECMA(WARN) << "GetSendableModuleValueInner LazyExecuteModule failed: " << referenceName;
++        return JSTaggedValue::Exception();
+     }
+     ASSERT(moduleManager->IsModuleLoaded(referenceName));
+     return moduleManager->GetImportedModule(referenceName)->GetModuleValue(thread, index, false);
+@@ -501,7 +502,7 @@ JSHandle<SourceTextModule> ModuleValueAccessor::GetResolvedModule(JSThread* thre
+     bool isMergedAbc = !module->GetEcmaModuleFilenameString().empty();
+     if (!JSPandaFileExecutor::LazyExecuteModule(thread, requestModuleRecordName, fileName,
+         isMergedAbc)) { // LCOV_EXCL_BR_LINE
+-        LOG_ECMA(FATAL) << "LazyExecuteModule failed";
++        LOG_ECMA(WARN) << "LazyExecuteModule failed: " << requestModuleRecordName;
+     }
+     return moduleManager->HostGetImportedModule(requestModuleRecordName);
+ }

@@ -1,0 +1,11 @@
+{
+  "entry": {
+    "packageName": "entry",
+    "bundleName": "com.hapsim.hello",
+    "moduleName": "entry",
+    "version": "",
+    "entryPath": "src/main/",
+    "isSO": false,
+    "dependencyAlias": ""
+  }
+}

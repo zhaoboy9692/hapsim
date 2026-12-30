@@ -1,0 +1,51 @@
+# OpenHarmony-6.0-Release / ide_previewer
+# Auto-initialize libhmicuuc ICU 72 data directory via u_setDataDirectory_72
+# (without mutating process-wide ICU_DATA env which can interfere with host WebKit).
+# Fixes TextInput/TextArea caret snapping to index 0 (TxtParagraph::IsIndexInEmoji).
+
+diff --git a/RichPreviewer.cpp b/RichPreviewer.cpp
+index 82cac14..f66cab0 100644
+--- a/RichPreviewer.cpp
++++ b/RichPreviewer.cpp
+@@ -17,6 +17,10 @@
+ #include <thread>
+ #include <vector>
+ #include <new>
++#if !defined(_WIN32)
++#include <dlfcn.h>
++#include <sys/stat.h>
++#endif
+ #include "CommandLineInterface.h"
+ #include "CommandParser.h"
+ #include "CppTimer.h"
+@@ -96,8 +100,30 @@ static void NewHandler()
+     ELOG("Custom new handler: memory allocation failed.");
+ }
+ 
++static void InitIcuDataDir()
++{
++#if !defined(_WIN32)
++    void* sym = dlsym(RTLD_DEFAULT, "u_setDataDirectory_72");
++    Dl_info dli;
++    if (sym && dladdr(sym, &dli) && dli.dli_fname) {
++        std::string p(dli.dli_fname);
++        auto pos = p.find_last_of('/');
++        if (pos != std::string::npos && pos > 0) {
++            std::string dir = p.substr(0, pos);
++            struct stat st;
++            if (stat((dir + "/icudt72l.dat").c_str(), &st) == 0 && S_ISREG(st.st_mode)) {
++                // Set only libhmicuuc internal directory (do not pollute ICU_DATA env for host WebKit)
++                auto setDir = reinterpret_cast<void (*)(const char*)>(sym);
++                setDir(dir.c_str());
++            }
++        }
++    }
++#endif
++}
++
+ int main(int argc, char* argv[])
+ {
++    InitIcuDataDir();
+     ILOG("RichPreviewer enter the main function.");
+     std::set_new_handler(NewHandler); // 设置全局new处理函数
+     auto richCrashHandler = std::make_unique<CrashHandler>();

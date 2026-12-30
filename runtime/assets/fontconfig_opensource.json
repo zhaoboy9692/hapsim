@@ -1,0 +1,85 @@
+{
+  "fontdir": [
+    "./fonts/"
+  ],
+  "generic": [
+    {
+      "family": "sans-serif",
+      "alias": [
+        {
+          "name": "HarmonyOS-Sans",
+          "weight": 400
+        },
+        {
+          "name": "HarmonyOS-Sans-SC",
+          "weight": 400
+        },
+        {
+          "name": "Noto Sans",
+          "weight": 400
+        },
+        {
+          "name": "Noto Sans CJK SC",
+          "weight": 400
+        },
+        {
+          "name": "sans-serif",
+          "weight": 400
+        }
+      ],
+      "adjust": [
+        {
+          "weight": 100,
+          "to": 400
+        },
+        {
+          "weight": 400,
+          "to": 400
+        },
+        {
+          "weight": 700,
+          "to": 700
+        }
+      ]
+    },
+    {
+      "family": "serif",
+      "alias": [
+        {
+          "name": "serif",
+          "weight": 400
+        }
+      ]
+    },
+    {
+      "family": "monospace",
+      "alias": [
+        {
+          "name": "monospace",
+          "weight": 400
+        }
+      ]
+    }
+  ],
+  "fallback": [
+    {
+      "default": [
+        {
+          "en": "NotoSans-Regular.ttf"
+        },
+        {
+          "zh-Hans": "NotoSansCJKsc-Regular.otf"
+        },
+        {
+          "zh-Hant": "NotoSansCJKsc-Regular.otf"
+        },
+        {
+          "ja": "NotoSansCJKsc-Regular.otf"
+        },
+        {
+          "ko": "NotoSansCJKsc-Regular.otf"
+        }
+      ]
+    }
+  ]
+}

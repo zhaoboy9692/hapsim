@@ -1,0 +1,41 @@
+# OpenHarmony-6.0-Release / ability_ability_runtime
+# 1) Mirror merged pkgContextInfo across all dependency HSP module names so cross-HSP dynamic import() resolves.
+# 2) Load standalone open-source hapsim_polyfill.abc directly from options_.containerSdkPath.
+
+diff --git a/frameworks/simulator/ability_simulator/src/simulator.cpp b/frameworks/simulator/ability_simulator/src/simulator.cpp
+index 026ab4b..9c8c588 100644
+--- a/frameworks/simulator/ability_simulator/src/simulator.cpp
++++ b/frameworks/simulator/ability_simulator/src/simulator.cpp
+@@ -842,6 +842,14 @@ bool SimulatorImpl::OnInit()
+     std::map<std::string, std::vector<std::vector<std::string>>> pkgContextInfoMap;
+     std::map<std::string, std::string> pkgAliasMap;
+     GetPkgContextInfoListMap(options_.pkgContextInfoJsonStringMap, pkgContextInfoMap, pkgAliasMap);
++    if (!pkgContextInfoMap.empty()) {
++        const auto baseEntries = pkgContextInfoMap.begin()->second;
++        for (const auto &hsp : options_.dependencyHspInfos) {
++            if (!hsp.moduleName.empty() && pkgContextInfoMap.find(hsp.moduleName) == pkgContextInfoMap.end()) {
++                pkgContextInfoMap[hsp.moduleName] = baseEntries;
++            }
++        }
++    }
+     panda::JSNApi::SetpkgContextInfoList(vm_, pkgContextInfoMap);
+     panda::JSNApi::SetPkgAliasList(vm_, pkgAliasMap);
+     panda::JSNApi::SetPkgNameList(vm_, options_.packageNameList);
+@@ -911,6 +919,17 @@ bool SimulatorImpl::LoadRuntimeEnv(napi_env env, napi_value globalObj)
+         moduleManager->SetPreviewSearchPath(options_.containerSdkPath);
+     }
+ 
++    if (!options_.containerSdkPath.empty()) {
++        std::string sep = (options_.containerSdkPath.find("/") == std::string::npos) ? "\\" : "/";
++        std::string standalonePolyfill = options_.containerSdkPath + sep + "hapsim_polyfill.abc";
++        if (AbilityStageContext::Access(standalonePolyfill)) {
++            LoadJsMock(standalonePolyfill);
++            const char *moduleName = "SimulatorImpl";
++            BindNativeFunction(env, globalObj, "requireNapi", moduleName, SimulatorImpl::RequireNapi);
++            return true;
++        }
++    }
++
+     std::string fileSeparator = "/";
+     auto pos = options_.containerSdkPath.find(fileSeparator);
+     if (pos == std::string::npos) {

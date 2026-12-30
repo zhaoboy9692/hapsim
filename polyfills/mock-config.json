@@ -1,0 +1,570 @@
+{
+  "@ohos.deviceInfo": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.bundle.bundleManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.display": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.abilityAccessCtrl": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.net.connection": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.net.http": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.net.socket": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.net.webSocket": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.events.emitter": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.commonEventManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.settings": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.systemDateTime": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.security.cryptoFramework": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.security.asset": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.security.huks": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.web.webview": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.util": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.uri": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.url": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.util.json": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.i18n": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.intl": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.systemparameter": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.systemParameterEnhance": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.file.fs": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.fileio": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.file.fileuri": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.file.statvfs": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.file.hash": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.zlib": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.process": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.taskpool": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.worker": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.pasteboard": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.vibrator": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.batteryInfo": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.thermal": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.brightness": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.screenLock": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.accessibility": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.telephony.sim": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.telephony.radio": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.telephony.data": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.telephony.call": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.wifiManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.geoLocationManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.geolocation": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.sensor": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.graphics.displaySync": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.identifier.oaid": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.hidebug": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.hiSysEvent": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.hiviewdfx.hiAppEvent": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.hiTraceMeter": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.arkui.observer": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.arkui.inspector": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.arkui.componentUtils": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.inputMethod": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.multimedia.image": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.data.uniformTypeDescriptor": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.data.unifiedDataChannel": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.notificationManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.resourceschedule.backgroundTaskManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.wantConstant": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.wantAgent": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.AbilityConstant": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.appManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.application": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.sendableContextManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.StartupTask": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.StartupConfig": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.ability.startupManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.appstartup.StartupTask": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.appstartup.StartupConfig": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.app.appstartup.startupManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.arkts.collections": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.arkts.utils": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.data.preferences": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.data.relationalStore": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.data.sendablePreferences": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.customization.customConfig": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.ArkTS": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@ohos.multimodalInput.keyCode": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.AAID": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.collaboration.rcp": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.safetyDetect": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.deviceCertificate": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.trustedAppService": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.businessRiskIntelligentDetection": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.push.pushService": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.push.RemoteNotificationExtensionAbility": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.authentication": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.collaboration.systemShare": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.scan.scanCore": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.scan.scanBarcode": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.scan.generateBarcode": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.scan.customScan": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.scan.detectBarcode": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.account.LoginComponent": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.account.minorsProtection": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.network": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.telephony.voipCall": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.collaboration.harmonyShare": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.dlpAntiPeep": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.soter": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.ifaa": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.security.securityAudit": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.nlp.textProcessing": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.CardRecognition": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.DocumentScanner": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.face.faceDetector": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.face.faceComparator": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.insightIntent": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.speechRecognizer": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ai.textToSpeech": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.appgalleryservice.productViewManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.appgalleryservice.moduleInstallManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.appgalleryservice.updateManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.appgalleryservice.commentManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.atomicserviceComponent.atomicservice": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.iap": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.liveview.liveViewManager": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.liveview.LiveViewCardExtensionAbility": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.liveview.LiveViewLockScreenExtensionAbility": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.map.map": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.map.mapCommon": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.map.navi": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.map.sceneMap": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.map.site": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.map.staticMap": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.mapservice.kit": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.core.payment.paymentService": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.carService.navigationInfoMgr": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.carService.smartMobilityCommon": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.fast.mathPrediction": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.filemanagement.filepreview": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.networkboost.netquality": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.networkboost.handover": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.networkboost.netBoost": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.officeservice.PdfView": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.officeservice.pdfservice": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  },
+  "@hms.ArkTS": {
+    "source": "polyfills/build/hapsim_polyfill.abc",
+    "mode": "hapsim_standalone_polyfill"
+  }
+}
