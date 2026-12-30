@@ -6,7 +6,7 @@ English | [简体中文](README.zh-CN.md)
 
 > **Platform Notice**: Currently **verified only on Apple Silicon macOS (M-series)**. **Linux ARM64 has NOT been tested on real hardware yet** (only cross-compilation of the Go/Rust control plane and `native/elf` core has been checked).
 
-`hapsim` runs unmodified HarmonyOS `.hap` / `.hsp` / `.app` packages directly as native processes — no virtual machine, no KVM, no install step, and zero dependency on closed-source IDEs or proprietary SDKs. It combines a **zero-cgo Go multi-process control plane**, a **Rust zero-copy shared-memory worker**, a **custom OHOS ARM64 ELF/musl/NDK/GLES/VideoToolbox runtime**, and a **standalone open-source ArkUI/WebView bridge** with a scriptable control CLI and built-in MCP Server for AI agents.
+`hapsim` runs standard unencrypted HarmonyOS `.hap` / `.hsp` / `.app` packages directly as native processes — no virtual machine, no KVM, no install step, and zero dependency on closed-source IDEs or proprietary SDKs. It combines a **zero-cgo Go multi-process control plane**, a **Rust zero-copy shared-memory worker**, a **custom OHOS ARM64 ELF/musl/NDK/GLES/VideoToolbox runtime**, and a **standalone open-source ArkUI/WebView bridge** with a scriptable control CLI and built-in MCP Server for AI agents.
 
 ---
 
@@ -31,7 +31,7 @@ English | [简体中文](README.zh-CN.md)
 
 | Subsystem | Status | Highlights |
 | :--- | :---: | :--- |
-| **HAP / HSP Package & Multi-Module Loader** | Verified | `module.json` & binary `resources.index` parsing, topological HSP dependency graph, CodeProtect validation |
+| **HAP / HSP Package & Multi-Module Loader** | Verified | `module.json` & binary `resources.index` parsing, topological HSP dependency graph, package integrity checks |
 | **OHOS ARM64 ELF & NDK Runtime** | Verified | 16KB page Shadow-RX mirror, ±4GB thunk relocation, `tpidr_el0`/`ctr_el0`/`svc #0` rewrite, musl/POSIX/epoll/timerfd/ashmem/MMKV/FFRT/libuv |
 | **Graphics & Hardware Video** | Verified | ANGLE Metal GLES 3, dynamic `OH_NativeWindow` geometry resize, unified `EGLSurface`/`EGLImage` extension wrapper, `VideoToolbox` + `IOSurface` GPU-to-GPU zero-copy H.264/HEVC decoding, NEON YUV→RGBA |
 | **ArkUI WebView, Mini-Programs & Mini-Games** | Verified | `OH_ArkWeb` native bus, `<WKURLSchemeHandler>` local resource interception, ShadowDOM deep touch, same-layer `<embed type="native/video">` hardware playback, `pageZoom` logical width sync, ArkUI modal auto-yield, `MagicBrush` / `PAGView` |

@@ -6,7 +6,7 @@
 
 > **平台说明**：当前**仅在 Apple Silicon macOS（M 系列芯片）上测试通过**；**Linux ARM64 尚未在实机测试**（目前仅完成 Go/Rust 控制面与 `native/elf` 底座的交叉编译）。
 
-`hapsim` 无需虚拟机、无需 KVM、无需安装步骤，也不依赖任何闭源 IDE 或商业 SDK，直接以原生进程运行未修改的 HarmonyOS `.hap` / `.hsp` / `.app` 应用包。项目采用 **Go 零 cgo 多进程控制面 + Rust 零拷贝工作进程 + 自研 OHOS ARM64 ELF/musl/NDK/GLES/VideoToolbox 引擎 + 独立开源 ArkUI/WebView 桥接** 架构，提供原生桌面窗口、脚本化控制协议与面向 AI Agent 的内置 MCP Server。
+`hapsim` 无需虚拟机、无需 KVM、无需安装步骤，也不依赖任何闭源 IDE 或商业 SDK，直接以原生进程运行标准未加密的 HarmonyOS `.hap` / `.hsp` / `.app` 应用包。项目采用 **Go 零 cgo 多进程控制面 + Rust 零拷贝工作进程 + 自研 OHOS ARM64 ELF/musl/NDK/GLES/VideoToolbox 引擎 + 独立开源 ArkUI/WebView 桥接** 架构，提供原生桌面窗口、脚本化控制协议与面向 AI Agent 的内置 MCP Server。
 
 ---
 
@@ -31,7 +31,7 @@
 
 | 模块 / 子系统 | 状态 | 能力说明 |
 | :--- | :---: | :--- |
-| **HAP / HSP 包解析与多模块加载** | 已验证 | `module.json` 与二进制 `resources.index` 解析、多 HSP 拓扑依赖图、CodeProtect 校验 |
+| **HAP / HSP 包解析与多模块加载** | 已验证 | `module.json` 与二进制 `resources.index` 解析、多 HSP 拓扑依赖图、包完整性校验 |
 | **OHOS ARM64 ELF 与 NDK 底座** | 已验证 | 16KB 页 Shadow-RX 镜像、±4GB Thunk 重定位、`tpidr_el0`/`ctr_el0`/`svc #0` 重写、musl/POSIX/epoll/timerfd/ashmem/MMKV/FFRT/libuv |
 | **图形与硬件媒体引擎** | 已验证 | ANGLE Metal GLES 3、`OH_NativeWindow` 动态几何重建、`EGLSurface`/`EGLImage` 扩展统一封装、`VideoToolbox` + `IOSurface` GPU 零拷贝 H.264/HEVC 硬解、ARM64 NEON YUV→RGBA |
 | **ArkUI WebView、小程序与小游戏** | 已验证 | `OH_ArkWeb` 原生总线、`<WKURLSchemeHandler>` 本地包资源拦截、ShadowDOM 穿透触摸、同层 `<embed type="native/video">` 硬解播放、`pageZoom` 逻辑宽同步、ArkUI 弹窗自动退避、`MagicBrush` / `PAGView` |
