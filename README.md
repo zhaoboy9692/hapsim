@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/hero_banner.png" width="100%" alt="hapsim — VM-Free Native HarmonyOS .hap Simulator for Apple Silicon macOS"/>
+</p>
+
 # hapsim
 
 English | [简体中文](README.zh-CN.md)

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/hero_banner.png" width="100%" alt="hapsim — Apple Silicon macOS 原生无虚拟机鸿蒙应用模拟器"/>
+</p>
+
 # hapsim
 
 [English](README.md) | 简体中文
