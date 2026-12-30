@@ -12,9 +12,9 @@ English | [简体中文](README.zh-CN.md)
 
 ## Screenshots (Apple Silicon macOS)
 
-| WeChat | WeChat Mini-Game (3D WebGL) | Douyin Short Video | Map & Location |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/images/wechat.png" width="210" alt="WeChat"/> | <img src="docs/images/minigame.jpg" width="210" alt="WeChat Mini-Game"/> | <img src="docs/images/douyin.jpg" width="210" alt="Douyin"/> | <img src="docs/images/amap.jpg" width="210" alt="Map & Location"/> |
+| WeChat | Device Identity (`HUAWEI Mate`) | WeChat Mini-Game (3D WebGL) | Douyin Short Video | Map & Location |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/images/wechat.png" width="170" alt="WeChat"/> | <img src="docs/images/device_profile.png" width="170" alt="Device Identity"/> | <img src="docs/images/minigame.jpg" width="170" alt="WeChat Mini-Game"/> | <img src="docs/images/douyin.jpg" width="170" alt="Douyin"/> | <img src="docs/images/amap.jpg" width="170" alt="Map & Location"/> |
 
 ---
 

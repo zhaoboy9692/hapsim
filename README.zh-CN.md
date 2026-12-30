@@ -12,9 +12,9 @@
 
 ## 实机运行截图（Apple Silicon macOS）
 
-| 微信 | 微信小游戏（3D WebGL） | 抖音短视频 | 地图与定位 |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/images/wechat.png" width="210" alt="微信"/> | <img src="docs/images/minigame.jpg" width="210" alt="微信小游戏"/> | <img src="docs/images/douyin.jpg" width="210" alt="抖音短视频"/> | <img src="docs/images/amap.jpg" width="210" alt="地图与定位"/> |
+| 微信 | 设备识别（`HUAWEI Mate`） | 微信小游戏（3D WebGL） | 抖音短视频 | 地图与定位 |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/images/wechat.png" width="170" alt="微信"/> | <img src="docs/images/device_profile.png" width="170" alt="设备识别"/> | <img src="docs/images/minigame.jpg" width="170" alt="微信小游戏"/> | <img src="docs/images/douyin.jpg" width="170" alt="抖音短视频"/> | <img src="docs/images/amap.jpg" width="170" alt="地图与定位"/> |
 
 ---
 
